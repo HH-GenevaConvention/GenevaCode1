@@ -1,25 +1,11 @@
 #include "main.h"
 #include "autonomous.hpp"
+#include "robot.hpp"
 
 #include <algorithm>
 #include <cstdint>
-#include <vector>
 
 namespace {
-
-/**
- * Validated motor-port map. A negative port reverses that
- * motor so every motor in a group follows the same controller direction.
- */
-const std::vector<std::int8_t> kLeftDrivePorts = {-2, -11, -12};
-const std::vector<std::int8_t> kRightDrivePorts = {9, 20, 19};
-const std::vector<std::int8_t> kLiftPorts = {1, 5, -6, -10};
-
-/**
- * Validated ADI pneumatic-port map.
- */
-constexpr std::uint8_t kClawFlipperPort = 'a';
-constexpr std::uint8_t kClawClipperPort = 'b';
 
 constexpr double kMinimalModeScale = 0.5;
 constexpr std::int32_t kMaxMotorPower = 127;
@@ -40,14 +26,6 @@ struct DriveCommand {
     std::int32_t left;
     std::int32_t right;
 };
-
-pros::Controller master(pros::E_CONTROLLER_MASTER);
-pros::MotorGroup leftDriveTrain(kLeftDrivePorts);
-pros::MotorGroup rightDriveTrain(kRightDrivePorts);
-pros::MotorGroup lift(kLiftPorts);
-
-pros::adi::Pneumatics clawFlipper(kClawFlipperPort, false, true);
-pros::adi::Pneumatics clawClipper(kClawClipperPort, false, true);
 
 std::int32_t applyModeScale(const std::int32_t input, const bool minimalMode) {
 	return minimalMode
