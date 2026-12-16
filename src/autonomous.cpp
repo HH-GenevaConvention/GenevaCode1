@@ -6,17 +6,19 @@
  *
  *   leftDriveTrain, rightDriveTrain   move(-127 to 127), positive = forward
  *   lift                              move(-127 to 127), positive = up
- *   clawFlipper, clawClipper          extend(), retract(), toggle()
+ *   clawClipper          extend(), retract(), toggle()
  *
  * Use pros::delay(ms) to wait between steps.
  */
 void runAutonomous() {
     leftDriveTrain.move(80);
     rightDriveTrain.move(80);
+    clawClipper.retract();
     pros::delay(1000);
     leftDriveTrain.move(-80);
     rightDriveTrain.move(-80);
-    pros::delay(10);
+    clawClipper.extend();
+    pros::delay(1000);
     leftDriveTrain.move(0);
     rightDriveTrain.move(0);
 }

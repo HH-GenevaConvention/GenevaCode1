@@ -16,8 +16,7 @@ const std::vector<std::int8_t> kLiftPorts = {1, 5, -6, -10};
 /**
  * Validated ADI pneumatic-port map.
  */
-constexpr std::uint8_t kClawFlipperPort = 'a';
-constexpr std::uint8_t kClawClipperPort = 'b';
+constexpr std::uint8_t kClawClipperPort = 'h';
 
 }
 
@@ -26,5 +25,4 @@ pros::MotorGroup leftDriveTrain(kLeftDrivePorts);
 pros::MotorGroup rightDriveTrain(kRightDrivePorts);
 pros::MotorGroup lift(kLiftPorts);
 
-pros::adi::Pneumatics clawFlipper(kClawFlipperPort, false, true);
 pros::adi::Pneumatics clawClipper(kClawClipperPort, false, true);

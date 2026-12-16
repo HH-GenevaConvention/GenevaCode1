@@ -9,8 +9,7 @@ Do not change these values without retesting the affected mechanism.
 | Left drivetrain | `-2`, `-11`, `-12` | Three motors. A negative value reverses that motor. |
 | Right drivetrain | `9`, `20`, `19` | Three motors. |
 | Lift | `1`, `5`, `-6`, `-10` | Four synchronized motors. Negative values reverse those motors. |
-| Claw flipper pneumatic | ADI `A` | Starts retracted; its extended state is electrically low. |
-| Claw clipper pneumatic | ADI `B` | Starts retracted; its extended state is electrically low. |
+| Claw clipper pneumatic | ADI `H` | Starts retracted; its extended state is electrically low. |
 
 ## Selecting the drivetrain system
 

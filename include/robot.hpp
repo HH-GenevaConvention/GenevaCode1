@@ -12,5 +12,4 @@ extern pros::MotorGroup leftDriveTrain;
 extern pros::MotorGroup rightDriveTrain;
 extern pros::MotorGroup lift;
 
-extern pros::adi::Pneumatics clawFlipper;
 extern pros::adi::Pneumatics clawClipper;
